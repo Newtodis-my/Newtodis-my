@@ -1,9 +1,9 @@
 # Tugeda website concept
 
 A pitch site for Tugeda, a Kuala Lumpur baby carrier brand. Not their official site.
-Static files, no build step. Serve the folder and open it:
+Static files, no build step. From the folder above, serve it and open http://localhost:8765:
 
-    python3 -m http.server 8765 --directory tugeda
+    python3 -m http.server 8765 --directory website
 
 ## Files
 
