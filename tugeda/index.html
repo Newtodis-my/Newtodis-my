@@ -4,184 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugeda baby carriers · website concept</title>
-<meta name="claude:search" content="A website concept for a baby carrier brand, in a bold comic-book style with halftone dots and thick outlines. Visitors drag a 3D carrier to spin it, pick between character prints, flip hanging cards to see carriers being worn, read safety steps and message the shop on WhatsApp. Like a playful product landing page or online storefront.">
-<meta name="description" content="Soft structured baby carriers sewn in Kuala Lumpur, in bold character prints. A website concept prepared for Tugeda.">
+<meta name="claude:search" content="A website concept for a baby carrier brand. A detailed 3D carrier travels down the page: visitors swap character prints, drag to turn it, watch it come apart, follow four safety checks, browse a rail of hanging carriers and write a WhatsApp order message. Bold flat colour, rounded lettering. Like a premium product launch page or online storefront.">
+<meta name="description" content="Character baby carriers made in Kuala Lumpur. A website concept prepared for Tugeda.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFD23F">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:title" content="Tugeda · Carry your little hero">
-<meta property="og:description" content="Soft structured baby carriers sewn in Kuala Lumpur, in bold character prints.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="img/avengers.webp">
+<meta name="theme-color" content="#8fd4f4">
 <link rel="icon" href="img/logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Nunito:wght@400;700;900&amp;display=swap">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="stage.js"><link rel="modulepreload" href="carrier.js"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js">
 <script src="main.js" type="module"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<p class="notice">Website concept prepared for Tugeda · a proposal, not the official site</p>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="parts" aria-hidden="true"><span data-part="hood">Hood</span><span data-part="seat">Seat</span><span data-part="lip">Waist panel</span><span data-part="straps">Straps</span><span data-part="belt">Belt</span></div>
 
-<header class="hero" data-active="0">
-  <div class="bar">
-    <a class="brand" href="#main"><img src="img/logo.png" alt="" width="56" height="56"><span>Tugeda</span></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#rail">Characters</a></li>
-        <li><a href="#why">Why Tugeda</a></li>
-        <li><a href="#safe">Wear it safely</a></li>
-      </ul>
-    </nav>
-    <a class="btn" href="https://wa.me/601132294935?text=Hi%20Tugeda%2C%20saya%20nak%20tanya%20pasal%20baby%20carrier." target="_blank" rel="noopener">Order on WhatsApp</a>
-  </div>
-
-  <section class="hero-body carousel" aria-label="Featured carriers">
-    <div class="hero-copy">
-      <p class="kicker">Dukung si kecil, gaya hero.</p>
-      <h1>Carry your little hero.</h1>
-      <p class="lede">Soft structured baby carriers, sewn in Kuala Lumpur, in prints your kids will point at.</p>
-      <div class="now" aria-live="polite" aria-atomic="true">
-        <p class="now-name" data-field="name">Bat</p>
-        <p class="now-line" data-field="line">Dark knight, light nap.</p>
-        <p class="now-price">RM [ price ]</p>
-      </div>
-      <div class="arrows">
-        <button type="button" class="arrow" data-go="prev" aria-label="Previous carrier">←</button>
-        <button type="button" class="arrow" data-go="next" aria-label="Next carrier">→</button>
-        <span class="count" data-field="count" aria-hidden="true">1 / 4</span>
-      </div>
-    </div>
-
-    <div class="stage" data-state="loading">
-      <img class="fallback" src="img/bat.webp" alt="" width="263" height="347" fetchpriority="high">
-      <canvas class="gl" aria-label="3D model of the selected carrier. Drag to turn it." role="img"></canvas>
-      <p class="hint" aria-hidden="true">Drag to spin</p>
-      <div class="swatches" role="group" aria-label="Choose a print">
-        <button type="button" class="swatch" data-i="0" aria-pressed="true"><img src="img/bat.webp" alt="" width="263" height="347"><span class="visually-hidden">Bat</span></button>
-        <button type="button" class="swatch" data-i="1" aria-pressed="false"><img src="img/avengers.webp" alt="" width="263" height="347"><span class="visually-hidden">Avengers</span></button>
-        <button type="button" class="swatch" data-i="2" aria-pressed="false"><img src="img/marvel.webp" alt="" width="263" height="347"><span class="visually-hidden">Marvel Comics</span></button>
-        <button type="button" class="swatch" data-i="3" aria-pressed="false"><img src="img/star.webp" alt="" width="263" height="347"><span class="visually-hidden">Pink Star</span></button>
-      </div>
-    </div>
-  </section>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Tugeda, back to top"><img src="img/logo.png" alt="" width="200" height="200"><b>Tugeda</b><small>Website concept</small></a>
+  <nav aria-label="Main"><a href="#story">How it holds</a><a href="#checks">Safety</a><a href="#rack">Carriers</a></nav>
+  <a class="btn" href="#order">Order</a>
+  <details id="menu"><summary aria-label="Menu"><i></i></summary><div><a href="#story">How it holds</a><a href="#checks">Safety</a><a href="#rack">Carriers</a><a href="#order">Order</a></div></details>
 </header>
 
 <main id="main">
-  <section id="rail" class="rail-section" aria-labelledby="rail-title">
-    <div class="head">
-      <p class="part">Part 1</p>
-      <h2 id="rail-title">Pick your character</h2>
-      <p>Tap a carrier to turn it around and see it worn.</p>
-    </div>
-    <div class="rail-scroll">
-      <ul class="rail">
-        <li class="hang" data-c="sky">
-          <span class="hook" aria-hidden="true"></span>
-          <button type="button" class="flip" aria-pressed="false">
-            <span class="visually-hidden">Avengers. Turn around to see it worn by Dad.</span>
-            <span class="turn" aria-hidden="true">
-              <span class="face"><img src="img/avengers-front.webp" alt="" width="263" height="264" loading="lazy"><span class="tag">Avengers</span></span>
-              <span class="face back"><img src="img/dad-avengers.webp" alt="" width="263" height="272" loading="lazy"><span class="tag">Dad in Avengers</span></span>
-            </span>
-          </button>
-        </li>
-        <li class="hang" data-c="green">
-          <span class="hook" aria-hidden="true"></span>
-          <button type="button" class="flip" aria-pressed="false">
-            <span class="visually-hidden">Marvel Comics. Turn around to see it worn by Mum.</span>
-            <span class="turn" aria-hidden="true">
-              <span class="face"><img src="img/marvel-back.webp" alt="" width="263" height="264" loading="lazy"><span class="tag">Marvel Comics</span></span>
-              <span class="face back"><img src="img/mum-marvel.webp" alt="" width="263" height="272" loading="lazy"><span class="tag">Mum in Marvel</span></span>
-            </span>
-          </button>
-        </li>
-        <li class="hang" data-c="pink">
-          <span class="hook" aria-hidden="true"></span>
-          <button type="button" class="flip" aria-pressed="false">
-            <span class="visually-hidden">Pink Star. Turn around to see it worn by Mum.</span>
-            <span class="turn" aria-hidden="true">
-              <span class="face"><img src="img/star-back.webp" alt="" width="256" height="313" loading="lazy"><span class="tag">Pink Star</span></span>
-              <span class="face back"><img src="img/mum-star2.webp" alt="" width="256" height="313" loading="lazy"><span class="tag">Mum in Pink Star</span></span>
-            </span>
-          </button>
-        </li>
-        <li class="hang" data-c="yellow">
-          <span class="hook" aria-hidden="true"></span>
-          <button type="button" class="flip" aria-pressed="false">
-            <span class="visually-hidden">Bat. Turn around to see the yellow-belt version.</span>
-            <span class="turn" aria-hidden="true">
-              <span class="face"><img src="img/bat.webp" alt="" width="263" height="347" loading="lazy"><span class="tag">Bat</span></span>
-              <span class="face back"><img class="small" src="img/bat-mini.webp" alt="" width="86" height="130" loading="lazy"><span class="tag">Also with a yellow belt</span></span>
-            </span>
-          </button>
-        </li>
-      </ul>
-    </div>
+<section id="top" aria-label="Introduction">
+  <div class="copy">
+    <h1>Carry your little hero</h1>
+    <p>Baby carriers with a face, made in Kuala Lumpur.</p>
+    <a class="btn big" href="#rack">See all seven</a>
+  </div>
+  <div class="stage"><img class="poster" src="img/ladybug.webp" alt="Ladybug baby carrier with a sleeping baby inside" width="480" height="600" fetchpriority="high"><p class="hint" aria-hidden="true">Drag to turn</p></div>
+  <button type="button" id="peek"><span>Next: <b id="next-name">Pink Star</b></span></button>
+  <div class="picker" role="group" aria-label="Choose a carrier">
+    <button type="button" id="prev" class="round" aria-label="Previous carrier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="next" class="round" aria-label="Next carrier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+    <p class="now" data-name aria-live="polite">Ladybug</p>
+    <div class="dots"><button type="button" aria-pressed="true" class="d-ladybug"><span class="sr">Ladybug</span></button><button type="button" aria-pressed="false" class="d-star"><span class="sr">Pink Star</span></button><button type="button" aria-pressed="false" class="d-owl"><span class="sr">Owl</span></button><button type="button" aria-pressed="false" class="d-bat"><span class="sr">Bat</span></button><button type="button" aria-pressed="false" class="d-captain"><span class="sr">Captain</span></button><button type="button" aria-pressed="false" class="d-denim"><span class="sr">Denim</span></button><button type="button" aria-pressed="false" class="d-camo"><span class="sr">Camo</span></button></div>
+  </div>
+</section>
 
-    <div class="more">
-      <h3>More on the rack</h3>
-      <ul class="minis">
-        <li><img src="img/ladybug.webp" alt="" width="88" height="130" loading="lazy"><span>Ladybug</span></li>
-        <li><img src="img/owl.webp" alt="" width="86" height="130" loading="lazy"><span>Owl</span></li>
-        <li><img src="img/captain.webp" alt="" width="88" height="130" loading="lazy"><span>Captain</span></li>
-        <li><img src="img/denim.webp" alt="" width="89" height="130" loading="lazy"><span>Denim</span></li>
-        <li><img src="img/camo.webp" alt="" width="88" height="132" loading="lazy"><span>Camo</span></li>
-        <li><img src="img/chelsea.webp" alt="" width="88" height="132" loading="lazy"><span>Football club</span></li>
-      </ul>
-      <p class="fine">Prints change with each batch. Ask on WhatsApp for what's in stock.</p>
-    </div>
-  </section>
+<section id="story" aria-label="How it holds">
+  <div class="stage"><img class="poster" src="img/ladybug.webp" alt="" width="480" height="600" loading="lazy"></div>
+  <div class="beats">
+    <article class="beat"><div><h2>The hood is the hero</h2><p>Up over a sleeping head, or folded down when there is something to look at.</p></div></article>
+    <article class="beat"><div><h2>Five parts, all working</h2><p>The seat holds your baby. The straps and belt share the weight between your shoulders and hips.</p></div></article>
+    <article class="beat"><div><h2>A seat that grows</h2><p>Pull the panel in for a newborn, let it out for a toddler.</p>
+      <dl><div><dt>Width</dt><dd>9 to 16 in</dd></div><div><dt>Height</dt><dd>10 to 15 in</dd></div><div><dt>Baby</dt><dd>3.5 to 18 kg</dd></div><div><dt>Carrier</dt><dd>about 600 g</dd></div></dl>
+      <small>Tugeda Ideal, from a retailer's listing. Tugeda to confirm.</small></div></article>
+    <article class="beat" id="checks"><div><h2>Four checks before you walk</h2><h3>Tight</h3><p>Pull the straps until your baby sits snug against you and cannot slump.</p></div></article>
+    <article class="beat"><div><h3>In view</h3><p>Look down. You should always see your baby's face, with nothing covering it.</p></div></article>
+    <article class="beat"><div><h3>Chin up</h3><p>Keep a finger's space between chin and chest, so breathing stays easy.</p></div></article>
+    <article class="beat"><div><h3>Knees high</h3><p>Knees above the bottom, thighs held by the seat, like the letter M.</p><small>Born early or small? Ask your doctor before using any carrier.</small></div></article>
+  </div>
+</section>
 
-  <section id="why" class="why" aria-labelledby="why-title">
-    <div class="head">
-      <p class="part">Part 2</p>
-      <h2 id="why-title">Built for Mum and Dad</h2>
-    </div>
-    <div class="strip">
-      <figure class="panel"><img src="img/mum-marvel.webp" alt="Mum wearing the Marvel Comics carrier with her baby facing in" width="263" height="272" loading="lazy"><figcaption>Mum's turn</figcaption></figure>
-      <figure class="panel"><img src="img/dad-avengers.webp" alt="Dad wearing the Avengers carrier with his child facing in" width="263" height="272" loading="lazy"><figcaption>Dad's turn</figcaption></figure>
-      <figure class="panel"><img src="img/mum-star.webp" alt="Mum wearing the Pink Star carrier with her baby facing in" width="256" height="327" loading="lazy"><figcaption>Same carrier, both of you</figcaption></figure>
-    </div>
-    <ul class="facts">
-      <li><strong>3.5–18 kg</strong><span>From newborn to toddler</span></li>
-      <li><strong>0–24 months</strong><span>One carrier that grows</span></li>
-      <li><strong>9–16 in</strong><span>Panel width adjusts to fit</span></li>
-      <li><strong>KL</strong><span>Designed and sewn in Kuala Lumpur</span></li>
-    </ul>
-    <p class="fine">Ranges shown for the Ideal model, from retailer listings. To be confirmed by Tugeda.</p>
-  </section>
+<section id="rack" aria-labelledby="rack-title">
+  <div class="head"><h2 id="rack-title">Off the rail</h2><p>Point at one, or tap it, and it turns to meet you.</p></div>
+  <div class="rail"><ul>
+        <li><button type="button" class="slot" aria-pressed="true"><img src="img/ladybug.webp" alt="" width="480" height="600" loading="lazy"><span>Ladybug</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/star.webp" alt="" width="480" height="600" loading="lazy"><span>Pink Star</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/owl.webp" alt="" width="480" height="600" loading="lazy"><span>Owl</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/bat.webp" alt="" width="480" height="600" loading="lazy"><span>Bat</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/captain.webp" alt="" width="480" height="600" loading="lazy"><span>Captain</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/denim.webp" alt="" width="480" height="600" loading="lazy"><span>Denim</span></button></li>
+        <li><button type="button" class="slot" aria-pressed="false"><img src="img/camo.webp" alt="" width="480" height="600" loading="lazy"><span>Camo</span></button></li>
+  </ul></div>
+  <p class="picked"><b data-name>Ladybug</b><a class="btn big" href="#order">Ask about this one</a></p>
+</section>
 
-  <section id="safe" class="safe" aria-labelledby="safe-title">
-    <div class="head">
-      <p class="part">Part 3</p>
-      <h2 id="safe-title">Check before you walk</h2>
-    </div>
-    <ol class="steps">
-      <li><h3>Tight</h3><p>Snug enough that baby does not slump.</p></li>
-      <li><h3>In view</h3><p>You can see your baby's face at a glance.</p></li>
-      <li><h3>Chin up</h3><p>Leave at least one finger between chin and chest.</p></li>
-      <li><h3>M-shape</h3><p>Knees higher than bottom, legs supported.</p></li>
-    </ol>
-    <p class="fine">If your baby was born early or small, ask your doctor before using any carrier.</p>
-  </section>
+<section id="worn" aria-labelledby="worn-title">
+  <div class="head"><h2 id="worn-title">Mum's turn, Dad's turn</h2><p>One carrier, two sets of shoulders. Tugeda makes comic prints too.</p></div>
+  <div class="people">
+    <figure><img src="img/mum-star.webp" alt="Mum in a pink headscarf wearing the Pink Star carrier" width="433" height="616" loading="lazy"><figcaption>Pink Star</figcaption></figure>
+    <figure><img src="img/dad-avengers.webp" alt="Dad in a blue T-shirt wearing a black carrier with a gold emblem and comic print" width="339" height="516" loading="lazy"><figcaption>Avengers</figcaption></figure>
+    <figure><img src="img/mum-marvel.webp" alt="Mum in a grey headscarf wearing a colourful comic print carrier" width="474" height="504" loading="lazy"><figcaption>Marvel Comics</figcaption></figure>
+  </div>
+</section>
 
-  <section id="order" class="order" aria-labelledby="order-title">
-    <img src="img/logo.png" alt="" width="160" height="160" loading="lazy">
-    <div>
-      <h2 id="order-title">Which hero is yours?</h2>
-      <p>Send us your baby's age and weight, and the print you like. We'll tell you what's in stock and which carrier fits.</p>
-      <a class="btn" href="https://wa.me/601132294935?text=Hi%20Tugeda%2C%20saya%20nak%20tanya%20pasal%20baby%20carrier." target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <p class="fine">WhatsApp 011-3229 4935</p>
+<section id="order" aria-labelledby="order-title">
+  <div class="stage"><img class="poster" src="img/ladybug.webp" alt="" width="480" height="600" loading="lazy"></div>
+  <form id="ask">
+    <h2 id="order-title">Which hero is yours?</h2>
+    <fieldset><legend>Carrier</legend><div class="choices">
+          <label><input type="radio" name="print" id="print-ladybug" value="ladybug" checked><img src="img/ladybug.webp" alt="" width="480" height="600" loading="lazy"><span>Ladybug</span></label>
+          <label><input type="radio" name="print" id="print-star" value="star"><img src="img/star.webp" alt="" width="480" height="600" loading="lazy"><span>Pink Star</span></label>
+          <label><input type="radio" name="print" id="print-owl" value="owl"><img src="img/owl.webp" alt="" width="480" height="600" loading="lazy"><span>Owl</span></label>
+          <label><input type="radio" name="print" id="print-bat" value="bat"><img src="img/bat.webp" alt="" width="480" height="600" loading="lazy"><span>Bat</span></label>
+          <label><input type="radio" name="print" id="print-captain" value="captain"><img src="img/captain.webp" alt="" width="480" height="600" loading="lazy"><span>Captain</span></label>
+          <label><input type="radio" name="print" id="print-denim" value="denim"><img src="img/denim.webp" alt="" width="480" height="600" loading="lazy"><span>Denim</span></label>
+          <label><input type="radio" name="print" id="print-camo" value="camo"><img src="img/camo.webp" alt="" width="480" height="600" loading="lazy"><span>Camo</span></label>
+    </div></fieldset>
+    <div class="two">
+      <p><label for="age">Baby's age</label><select id="age"><option value="">Choose</option><option value="baru lahir">Newborn</option><option value="1 hingga 3 bulan">1 to 3 months</option><option value="4 hingga 6 bulan">4 to 6 months</option><option value="7 hingga 12 bulan">7 to 12 months</option><option value="1 hingga 2 tahun">1 to 2 years</option><option value="lebih 2 tahun">Over 2 years</option></select></p>
+      <p><label for="weight">Weight in kg</label><input id="weight" inputmode="decimal" autocomplete="off" placeholder="7.2" aria-describedby="fit"></p>
     </div>
-  </section>
+    <p id="fit" aria-live="polite">The Ideal is listed for 3.5 to 18 kg.</p>
+    <div class="chat"><p id="message" lang="ms"></p></div>
+    <a class="btn big" id="send" href="https://wa.me/601132294935" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <small>Opens a chat with 011-3229 4935. You can edit the message before sending.</small>
+  </form>
+</section>
 </main>
 
-<footer class="foot">
-  <p>Tugeda · Kuala Lumpur</p>
-  <p>Concept by a third party for Tugeda to review. Photos are Tugeda's own; copy and layout are placeholders for approval.</p>
+<footer>
+  <b>Tugeda</b>
+  <p>A website concept prepared for Tugeda. Not their official site. 3D carriers are drawn from Tugeda's product photos.</p>
+  <a href="#top">Back to top</a>
 </footer>
 </body>
 </html>
