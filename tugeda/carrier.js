@@ -1,5 +1,5 @@
 // The Tugeda carrier as real geometry: seat panel, sleeping hood, waist lip,
-// padded straps, belt, buckles and a sleeping baby. Prints are drawn in model
+// padded straps, belt and buckles. Prints are drawn in model
 // units, so they stay sharp at any size.
 import * as THREE from './vendor/three.module.min.js';
 
@@ -8,7 +8,7 @@ const { PI, sin, cos, hypot, atan2, max, min, abs, sign } = Math;
 
 /* ---------- shape ---------- */
 
-// The surface every panel follows: it wraps the baby and fills out at the seat.
+// The surface every panel follows: it wraps round and fills out at the seat.
 const bend = (x, y) => {
   const d = 0.3 + 0.34 * Math.exp(-(((y + 0.3) / 0.75) ** 2));
   return d * (1 - (x / 1.12) ** 2);
@@ -191,7 +191,7 @@ function glitter(c, path, seed) {
 
 export const PRINTS = [
   {
-    key: 'ladybug', name: 'Ladybug', field: '#8fd4f4', pad: '#1b1b20', lip: '#1b1b20', hood: '#d9202f', seat: '#1b1b20', trim: '#8f111d', sock: '#d9202f',
+    key: 'ladybug', name: 'Ladybug', field: '#8fd4f4', pad: '#1b1b20', lip: '#1b1b20', hood: '#d9202f', seat: '#1b1b20', trim: '#8f111d',
     drawHood(c) {
       c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 0.055;
       both((s) => { c.beginPath(); c.moveTo(s * 0.2, 0.68); c.quadraticCurveTo(s * 0.24, 0.95, s * 0.42, 1.06); c.stroke(); patch(c, oval(c, s * 0.43, 1.07, 0.066, 0.066), INK, null); });
@@ -207,7 +207,7 @@ export const PRINTS = [
     },
   },
   {
-    key: 'star', name: 'Pink Star', field: '#ffdc73', pad: '#e0317f', lip: '#e0317f', hood: '#b61f63', seat: '#14141c', trim: '#7d1243', sock: '#ffdc73',
+    key: 'star', name: 'Pink Star', field: '#ffdc73', pad: '#e0317f', lip: '#e0317f', hood: '#b61f63', seat: '#14141c', trim: '#7d1243',
     drawHood(c) {
       glitter(c, shape(c, star(0, 0.7, 0.56, 0.5)), 3);
       patch(c, shape(c, star(0, 0.7, 0.4, 0.5)), '#b61f63', null);
@@ -219,7 +219,7 @@ export const PRINTS = [
     },
   },
   {
-    key: 'owl', name: 'Owl', shape: 'owl', field: '#f4b9d9', pad: '#565a70', lip: 'seat', hood: '#6a6e86', seat: '#e9eaee', trim: '#3f4255', sock: '#f08bb0',
+    key: 'owl', name: 'Owl', shape: 'owl', field: '#f4b9d9', pad: '#565a70', lip: 'seat', hood: '#6a6e86', seat: '#e9eaee', trim: '#3f4255',
     drawHood(c) {
       both((s) => {
         patch(c, oval(c, s * 0.47, 0.5, 0.41, 0.37), '#f2a0b8');
@@ -234,7 +234,7 @@ export const PRINTS = [
     drawSeat: chevron, drawLip: chevron,
   },
   {
-    key: 'bat', name: 'Bat', shape: 'bat', field: '#b9da6c', pad: '#1d1d24', lip: '#1d1d24', hood: '#1d1d24', seat: '#1d1d24', trim: '#34343f', sock: '#f6cb3c',
+    key: 'bat', name: 'Bat', shape: 'bat', field: '#b9da6c', pad: '#1d1d24', lip: '#1d1d24', hood: '#1d1d24', seat: '#1d1d24', trim: '#34343f',
     drawHood(c) {
       both((s) => patch(c, () => { c.beginPath(); c.moveTo(s * 0.09, 0.86); c.quadraticCurveTo(s * 0.4, 0.98, s * 0.68, 1.2); c.quadraticCurveTo(s * 0.68, 0.84, s * 0.4, 0.8); c.quadraticCurveTo(s * 0.18, 0.78, s * 0.09, 0.86); }, '#f1f1f8'));
       patch(c, shape(c, [[-0.54, 0.74], [0, 0.6], [0.54, 0.74], [0.54, 0.16], [0.36, -0.06], [-0.36, -0.06], [-0.54, 0.16]]), '#f6cb3c', 'rgb(120 80 0 / .6)');
@@ -242,12 +242,12 @@ export const PRINTS = [
     drawSeat(c) { patch(c, shape(c, [[-1.1, 0.3], [1.1, 0.3], [0.84, -0.62], [0.56, -0.98], [0.34, -0.86], [0, -1.16], [-0.34, -0.86], [-0.56, -0.98], [-0.84, -0.62]]), '#646a85'); },
   },
   {
-    key: 'captain', name: 'Captain', field: '#ffcfa3', pad: '#22305e', lip: 'seat', hood: '#22305e', seat: '#f4f1ea', trim: '#c4212f', sock: '#c4212f',
+    key: 'captain', name: 'Captain', field: '#ffcfa3', pad: '#22305e', lip: 'seat', hood: '#22305e', seat: '#f4f1ea', trim: '#c4212f',
     drawHood(c) { glitter(c, shape(c, star(0, 0.68, 0.58, 0.4)), 7); },
     drawSeat: stripes, drawLip: stripes,
   },
   {
-    key: 'denim', name: 'Denim', field: '#cdbcf6', pad: '#35427f', lip: 'seat', hood: '#4553a0', seat: '#3d4a92', trim: '#29336a', sock: '#fff', weave: 'denim',
+    key: 'denim', name: 'Denim', field: '#cdbcf6', pad: '#35427f', lip: 'seat', hood: '#4553a0', seat: '#3d4a92', trim: '#29336a', weave: 'denim',
     drawHood(c) {
       const o = [[-0.48, 1.22], [0.48, 1.22], [0.5, 0.36], [0, 0.04], [-0.5, 0.36]];
       patch(c, shape(c, o), '#2f3a79', '#e2a04a');
@@ -259,7 +259,7 @@ export const PRINTS = [
     drawSeat(c) { tape(c, 0.42, -1.4, 0.15, 1.7); }, drawLip(c) { tape(c, 0.42, -1.9, 0.15, 1.7); },
   },
   {
-    key: 'camo', name: 'Camo', field: '#ffb95c', pad: '#4b5a36', lip: 'seat', hood: '#1d1d22', seat: '#e3dcc4', trim: '#3a3a42', sock: '#4b5a36',
+    key: 'camo', name: 'Camo', field: '#ffb95c', pad: '#4b5a36', lip: 'seat', hood: '#1d1d22', seat: '#e3dcc4', trim: '#3a3a42',
     drawHood(c) { patch(c, () => { c.beginPath(); c.roundRect(-0.2, -0.06, 0.4, 0.15, 0.02); }, '#c4212f', '#fff'); },
     drawSeat: camo, drawLip: camo,
   },
@@ -319,19 +319,12 @@ function geometry() {
   for (const k of ['seat', 'lip']) drape(g[k]);
   g.lipPipe = piping(g.lip.userData.ring, -0.12); drape(g.lipPipe);
   g.seatPipe = piping(g.seat.userData.ring, 0); drape(g.seatPipe);
-  g.pads = [1, -1].map((s) => sweep([V(s * 0.6, 0.86, 0.02), V(s * 0.74, 1.4, -0.06), V(s * 0.84, 1.68, -0.42), V(s * 0.86, 1.5, -0.92), V(s * 0.88, 0.92, -1.2), V(s * 0.92, 0.35, -1.16)], { width: 0.44, thick: 0.17, axis: V(1, 0, 0), taper: 0.25 }));
-  g.webs = [1, -1].map((s) => sweep([V(s * 0.92, 0.42, -1.17), V(s * 0.97, 0.0, -1.02), V(s * 1.06, -0.2, -0.6), V(s * 1.03, -0.22, -0.15), V(s * 0.9, -0.2, 0.14)], { width: 0.14, thick: 0.035, axis: V(0.35, 1, 0) }));
+  g.pads = [1, -1].map((s) => sweep([V(s * 0.58, 0.8, 0.17), V(s * 0.72, 1.36, 0.02), V(s * 0.84, 1.68, -0.42), V(s * 0.86, 1.5, -0.92), V(s * 0.88, 0.92, -1.2), V(s * 0.92, 0.35, -1.16)], { width: 0.44, thick: 0.17, axis: V(1, 0, 0), taper: 0.25 }));
+  g.webs = [1, -1].map((s) => sweep([V(s * 0.92, 0.42, -1.17), V(s * 0.97, 0.0, -1.02), V(s * 1.06, -0.2, -0.6), V(s * 1.03, -0.22, -0.15), V(s * 0.88, -0.2, 0.2)], { width: 0.14, thick: 0.035, axis: V(0.35, 1, 0) }));
   g.belts = [1, -1].map((s) => sweep([V(s * 0.6, -1.04, 0.2), V(s * 0.98, -1.03, -0.1), V(s * 1.14, -1.02, -0.62), V(s * 0.86, -1.02, -1.16), V(s * 0.34, -1.02, -1.4)], { width: 0.42, thick: 0.13, axis: V(0, 1, 0), taper: 0.3 }));
   g.beltWeb = sweep([V(-0.4, -1.02, -1.39), V(0, -1.02, -1.45), V(0.4, -1.02, -1.39)], { width: 0.15, thick: 0.035, axis: V(0, 1, 0), steps: 16 });
   g.chest = sweep([V(-0.88, 1.05, -1.2), V(0, 1.02, -1.29), V(0.88, 1.05, -1.2)], { width: 0.1, thick: 0.03, axis: V(0, 1, 0), steps: 20 });
   g.buckle = buckleGeometry(); g.clip = buckleGeometry(0.22, 0.2, 0.06);
-  // baby
-  g.head = new THREE.SphereGeometry(0.43, 40, 30);
-  g.hair = new THREE.SphereGeometry(0.447, 40, 20, 0, PI * 2, 0, PI * 0.52);
-  g.ball = new THREE.SphereGeometry(1, 22, 16);
-  g.lid = new THREE.TorusGeometry(0.07, 0.013, 8, 20, PI);
-  g.torso = new THREE.CapsuleGeometry(0.46, 0.75, 8, 24);
-  g.legs = [1, -1].map((s) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(s * 0.45, -0.78, 0.12), V(s * 0.84, -0.6, 0.2), V(s * 1.1, -0.56, 0.22), V(s * 1.17, -0.8, 0.2), V(s * 1.12, -1.06, 0.2)], false, 'centripetal'), 36, 0.205, 16));
   g.hook = new THREE.TorusGeometry(0.15, 0.026, 10, 32, PI * 1.45);
   return (shared = g);
 }
@@ -353,7 +346,7 @@ export function buildCarrier(print, { res = 1024, aniso = 4 } = {}) {
   const texture = (geo, base, draw) => { const t = printTexture(geo, base, draw, res, aniso); made.push(t); return t; };
 
   const plastic = new THREE.MeshPhysicalMaterial({ color: '#18181c', roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.4 });
-  const web = cloth({ color: '#202026' }, 3), trim = cloth({ color: print.trim }, 4), pad = cloth({ color: print.pad }, 2.2), lining = cloth({ color: '#2b2b33' });
+  const web = cloth({ color: '#202026' }, 3), trim = cloth({ color: print.trim }, 4), pad = cloth({ color: print.pad }, 2.2), lining = cloth({ color: '#4c4c58' });
 
   const seat = group();
   mesh(g.seat, [cloth({ map: texture(g.seat, print.seat, print.drawSeat) }), lining], seat);
@@ -385,27 +378,6 @@ export function buildCarrier(print, { res = 1024, aniso = 4 } = {}) {
   mesh(g.beltWeb, web, belt);
   mesh(g.buckle, plastic, belt).position.set(0, -1.02, -1.47);
 
-  const baby = group();
-  const skin = new THREE.MeshPhysicalMaterial({ color: '#f3c9a2', roughness: 0.62, sheen: 0.4, sheenColor: new THREE.Color('#ffb59a').multiplyScalar(0.4) });
-  const dark = new THREE.MeshStandardMaterial({ color: '#2b1c18', roughness: 0.8 });
-  const suit = cloth({ color: '#fff3df' }, 5), sock = cloth({ color: print.sock }, 3);
-  const cheek = new THREE.MeshStandardMaterial({ color: '#f09a86', roughness: 0.9 });
-  mesh(g.torso, suit, baby).position.set(0, -0.05, -0.16);
-  g.legs.forEach((q) => mesh(q, suit, baby));
-  for (const s of [1, -1]) { const f = mesh(g.ball, sock, baby); f.scale.set(0.2, 0.17, 0.27); f.position.set(s * 1.13, -1.14, 0.28); f.rotation.y = s * 0.3; }
-  const head = new THREE.Group(); baby.add(head);
-  mesh(g.head, skin, head);
-  const hair = mesh(g.hair, dark, head); hair.rotation.set(-0.62, 0, 0);
-  for (const s of [1, -1]) {
-    const e = mesh(g.lid, dark, head); e.position.set(s * 0.16, 0.0, 0.397); e.rotation.set(0, s * 0.38, PI); e.castShadow = false;
-    const k = mesh(g.ball, cheek, head); k.scale.set(0.068, 0.045, 0.02); k.position.set(s * 0.235, -0.115, 0.348); k.rotation.y = s * 0.6; k.castShadow = false;
-    const ear = mesh(g.ball, skin, head); ear.scale.set(0.05, 0.09, 0.07); ear.position.set(s * 0.43, -0.03, 0);
-  }
-  const nose = mesh(g.ball, skin, head); nose.scale.set(0.05, 0.042, 0.045); nose.position.set(0, -0.07, 0.425);
-  const mouth = mesh(g.lid, cheek, head); mouth.scale.setScalar(0.5); mouth.position.set(0, -0.19, 0.383); mouth.rotation.set(0.35, 0, PI);
-  head.position.set(0, 1.2, -0.2);
-  head.rotation.set(0.12, PI * 0.36, 0.1); // cheek on the wearer's chest, face clear to one side
-
   const hook = group();
   const steel = new THREE.MeshStandardMaterial({ color: '#c9ccd4', roughness: 0.25, metalness: 0.9 });
   const ring = mesh(g.hook, steel, hook); ring.position.set(0, 2.2, -0.42); ring.rotation.set(0, PI / 2, -0.6);
@@ -415,17 +387,15 @@ export function buildCarrier(print, { res = 1024, aniso = 4 } = {}) {
   let fold = -1;
   const api = {
     root, print,
-    pose({ hood: h = 0, explode: e = 0, cinch = 0, open: o = 0, baby: b = 1, hook: k = 0 }) {
+    pose({ hood: h = 0, explode: e = 0, cinch = 0, hook: k = 0 }) {
       if (abs(h - fold) > 0.002) { drape(hoodGeo, h); drape(pipe, h); fold = h; }
       hood.position.set(0, 0.34 * e, 1.15 * e);
       seat.position.z = 0.42 * e;
       lip.position.set(0, -0.42 * e, 0.42 * e);
-      straps.position.set(0, 0.2 * e + 0.08 * o, -0.85 * e - 0.6 * o);
+      straps.position.set(0, 0.2 * e, -0.85 * e);
       straps.scale.set(1 + 0.12 * cinch, 1 + 0.05 * cinch, 1 + 0.32 * cinch);
       belt.position.set(0, -0.34 * e, -0.6 * e);
       belt.scale.set(1 + 0.14 * cinch, 1, 1 + 0.22 * cinch);
-      baby.visible = b > 0.01; baby.scale.setScalar(max(b, 0.01));
-      baby.position.z = -0.1 * e;
       hook.visible = k > 0.5;
     },
     dispose() { made.forEach((t) => t.dispose()); },

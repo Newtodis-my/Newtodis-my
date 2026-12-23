@@ -61,10 +61,12 @@ addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = fal
 addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
 
 // story text settles in and out around the middle of the screen
-const beats = $$('.beat > div');
+const beats = $$('.beat > div'), intro = $$('.copy > *');
 if (!still) {
   const fade = () => {
     const h = innerHeight;
+    // the opening text clears out before it slides under the menu
+    for (const e of intro) e.style.opacity = Math.max(0, Math.min(1, (e.getBoundingClientRect().top - 10) / 70));
     for (const b of beats) {
       const r = b.getBoundingClientRect();
       if (r.bottom < -h || r.top > h * 2) continue;

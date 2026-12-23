@@ -17,10 +17,10 @@ const BEATS = [
   { ry: -1.0, rx: 0.16, explode: 1, zoom: 0.68 },
   { ry: 0.5, rx: 0.02, zoom: 1.04, focus: -0.15 },
   { ry: 1.15, rx: 0.06, cinch: 1 },
-  { ry: -1.05, rx: 0.5, hood: 1, open: 1, zoom: 0.92, focus: 0.1, dx: -0.1 },
-  { ry: -1.3, rx: 0.12, hood: 1, open: 1, zoom: 1.12, focus: 0.4, dx: -0.2 },
+  { ry: -0.55, rx: 0.62, hood: 1 },
+  { ry: -2.5, rx: 0.3, hood: 1, zoom: 1.05 },
   { ry: 0, rx: -0.04, hood: 0, zoom: 1.12, focus: -0.35 },
-].map((b) => ({ ry: 0, rx: 0, hood: 0, explode: 0, cinch: 0, open: 0, zoom: 1, focus: 0, dx: 0, ...b }));
+].map((b) => ({ ry: 0, rx: 0, hood: 0, explode: 0, cinch: 0, zoom: 1, focus: 0, dx: 0, ...b }));
 
 const PARTS = { hood: [0.7, 1.35, 1.75], seat: [0.75, -0.75, 0.85], lip: [0.35, -1.9, 0.6], straps: [0.85, 1.85, -1.7], belt: [0.5, -1.45, -2.0] };
 
@@ -60,7 +60,7 @@ export function createStage(canvas, { still, onReady }) {
   // ---- places: centre x and y in pixels, height in pixels, and a pose ----
   const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, h: min(r.height, r.width * 1.22) }; };
   const between = (a, b, t) => (t <= 0 ? a : t >= 1 ? b : Object.fromEntries(Object.keys(a).map((k) => [k, typeof a[k] === 'number' ? mix(a[k], b[k] ?? a[k], t) : b[k]])));
-  const rest = { ry: 0, rx: 0, hood: 0, explode: 0, cinch: 0, open: 0, zoom: 1, focus: 0, roll: 0, hook: 0 };
+  const rest = { ry: 0, rx: 0, hood: 0, explode: 0, cinch: 0, zoom: 1, focus: 0, roll: 0, hook: 0 };
   let time = 0;
 
   const heroPose = () => ({ ...box(el.hs), ...rest, ry: -0.36 + yaw + px * 0.3 + (still ? 0 : sin(time * 0.6) * 0.1), rx: 0.05 + py * 0.12 });
@@ -192,7 +192,7 @@ export function createStage(canvas, { still, onReady }) {
     if (any && dt < 0.1) slow = dt > 0.03 ? slow + 1 : max(0, slow - 1);
     if (slow > 45) {
       slow = 0;
-      if (ratio > 1) { ratio = max(1, ratio - 0.5); resize(); } else renderer.shadowMap.autoUpdate = false;
+      if (ratio > 1) { ratio = max(1, ratio - 0.5); resize(); } else light.castShadow = false;
     }
   }
 
