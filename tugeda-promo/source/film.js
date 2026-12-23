@@ -95,7 +95,7 @@ export default async ({ m, THREE, W, H }) => {
     const n = Math.floor((t - T0) / BEAT + 1e-6), at = T0 + n * BEAT;
     const sky = P[0].field, hues = [sky, ...seq.map((i) => P[i].field)], deep = [INK, '#c9f0ff', '#fff3bd', '#ffd9ee', '#dcf5a0', '#ffe9d2', '#e6dcff', '#ffd9a0'];
     if (S < H) {
-      if (t < T0) goo(INK, sky, '#ffdc73', t < 1 ? mix(.37, .78, t) : 1, W / 2, H * .5, 118);
+      if (t < T0) goo(INK, sky, '#ffdc73', t < 1 ? mix(.315, .5, seg(0, .9, t)) : 1, W / 2, H * .5, 118);
       else { const j = min(n, 5); goo(hues[j], hues[j + 1], deep[j + 2], j === n ? seg(at, at + .34, t) : 1, W * .5, H * .56, 104); }
     }
     show(title, title.y - S, t, .8, T0 - .12, .05);
